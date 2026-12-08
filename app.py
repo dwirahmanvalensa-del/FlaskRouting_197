@@ -16,3 +16,7 @@ def login():
     return render_template('login.html')
 
 
+@app.route('/success/<name>')
+def success(name):
+    return 'Welcome %s' % name
+
