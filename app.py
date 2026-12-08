@@ -6,3 +6,13 @@ app = Flask(__name__)
 def home():
     return redirect(url_for('login'))
 
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+
+    if request.method == 'POST':
+        user = request.form['nm']
+        return redirect(url_for('success', name=user))
+
+    return render_template('login.html')
+
+
